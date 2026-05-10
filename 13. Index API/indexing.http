@@ -1,0 +1,34 @@
+### save products 3
+# INFO : bedanya membuat document menggunakan Create API dan Index API terletak pada perintahnya
+# INFO : di Create API menggunakan _create sedangkan di Index API menggunakan _doc
+# INFO : kemudian untuk Create API jika document sudah ada maka akan error
+# INFO : untuk Index API jika document tidak ada maka akan di create tapi jika sudah ada maka akan di replace dan di create ulang
+POST http://localhost:9200/products/_doc/3
+Content-Type: application/json
+
+{
+  "name": "Pop Mie Rasa Bakso",
+  "price": "2500"
+}
+
+### save products 4
+POST http://localhost:9200/products/_doc/4
+Content-Type: application/json
+
+{
+  "name": "Samsung Galaxy S9+",
+  "price": "10000000"
+}
+
+### save products 5
+POST http://localhost:9200/products/_doc/5
+Content-Type: application/json
+
+{
+  "name": "TV Coocaaa 32 Inc",
+  "price": "2200000"
+}
+
+
+### search products
+POST http://localhost:9200/products/_search

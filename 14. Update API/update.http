@@ -1,0 +1,15 @@
+### get products 5
+GET http://localhost:9200/products/_doc/5
+
+### update products 5
+# INFO : jika kita menggunakan Index API maka semua field/attribute akan terhapus juga
+# INFO : jika ingin merubah sebagian field/attribute kita bisa menggunakan Update API
+# INFO : jika field/attribute tidak ada ketika mengupdate maka akan di tambahkan
+POST http://localhost:9200/products/_update/5
+Content-Type: application/json
+
+{
+  "doc": {
+    "price": "3000000"
+  }
+}

@@ -1,0 +1,24 @@
+** Tipe Data **
+- Elasticsearch mendukung banyak sekali tipe data
+- Di materi ini, kita hanya akan bahas tipe data yang dasar nya saja, karena sebenarnya tipe data di Elasticsearch masih banya, terutama, ketika belajar tentang Geospatial
+
+** Tipe Data **
+
+** Tipe Data Numeric 1 **
+
+** Tipe Data Numeric 2 **
+
+** Tipe Data Range **
+
+** Tipe Data Lainnya **
+- Geopoint
+- Geoshape
+- Point
+- Shape
+- Rank
+- Token
+- Completion
+
+
+** NOTE **
+- Data Binary biasanya untuk gambar, file, dan lain-lain. Binary ini harus diencode dengan Base64 Encoded String, karena binary ini bentuknya JSON

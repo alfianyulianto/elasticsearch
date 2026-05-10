@@ -1,0 +1,12 @@
+** Array Field **
+- Seperti yang sudah dijelaskan di awal, bahwa Lucene Document menggunakan key-value, dan untuk value Lucene Document, dia bisa menyimpan lebih dari satu nilai
+- Jadi kita bida memeiliki attributr Array, maka kita cukup membuat attribute dengan tipe data yang sesuai dengan isi Array nya
+
+** Elasticsearch  (Array) to Lucene Document **
+
+** Array of Object **
+- Bagaimana kika ternyata tipe data attribute tersebut Array of Object?
+- Karena memamang Lucene Document tidak mendukungnya, secara otomatis sebenarnya Elasticsearch akan mengubah data Array of Object, menjadi key-value biasa
+- Dengan demikian, kita cukup membuat atribute dengan mapping tipe data object
+
+** Elasticsearch (Array of Embeded Object) to Lucene Document **

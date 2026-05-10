@@ -1,0 +1,17 @@
+### insert customers spammer
+POST http://localhost:9200/customers/_create/spammer
+Content-Type: application/json
+
+{
+  "name": "Spammer",
+  "register_at": "2026-05-07 10:00:00"
+}
+
+### get customer spammer
+GET http://localhost:9200/customers/_doc/spammer
+
+### delete customers spammer
+DELETE http://localhost:9200/customers/_doc/spammer
+
+### delete customers notfound
+DELETE http://localhost:9200/customers/_doc/salah

@@ -1,0 +1,5 @@
+** Create API **
+- Untuk menambahkan data ke Elasticsearch, kita bisa menggunakan Create API
+- Create API di Elasticsearch bersifat save, yang artinya jika dokumen dengan _id tersebut tidak ada, maka akan disimpan sebagai dokumen baru, namun jika sudah ada maka akan terjadi error conflict
+- Untuk menggunakan Create API, kita bisa menggunakan
+- POST/PUT /<index_name>/_create/<id>

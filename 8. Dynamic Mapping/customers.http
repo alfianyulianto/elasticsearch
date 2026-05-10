@@ -1,0 +1,28 @@
+### get customers mapping
+GET http://localhost:9200/customers/_mapping
+
+### update costumers mapping
+# INFO : jika nantu user memasukan data string kedalam field/attribute
+# INFO : maka akan dicoba dikonversi ke date, jika berhasil maka akan disimpan sebagain date
+PUT http://localhost:9200/customers/_mapping
+Content-Type: application/json
+
+{
+  "date_detection": true,
+  "dynamic_date_formats": [
+    "yyyy-MM-dd HH:mm:ss",
+    "yyyy-MM-dd",
+    "yyyy/MM/dd HH:mm:ss",
+    "yyyy/MM/dd"
+  ]
+}
+
+### update customers mapping for number detection
+# INFO : jika nanti user memasukan data stirng kedalam field/attribute
+# INFO : maka akan dicoba dikonversi ke data dahulu jika gagal maka akan dikonversi ke number jika gagal lagi maka akan menjadi string
+PUT http://localhost:9200/customers/_mapping
+Content-Type: application/json
+
+{
+  "numeric_detection": true
+}

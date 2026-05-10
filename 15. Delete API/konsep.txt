@@ -1,0 +1,5 @@
+** Delete API **
+- Untuk menghapus dokumen yang sudah kita buat, kita bisa menggunakan Delete API
+- Untuk menggunakan Delete API, kita bisa menggunakan RESTful API :
+  DELETE /<index_name>/_doc/<id>
+- Jika dokumen yang dihapus tidak ditemukan, Elasticsearch akan mengembalikan response 404 Not Found

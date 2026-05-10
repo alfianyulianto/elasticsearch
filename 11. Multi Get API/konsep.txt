@@ -1,0 +1,6 @@
+** Multi Get API **
+- Elasticsearch juga menyediakan Multi Get API, yaitu API untuk mendapatkan beberapa dokumen secara sekaligus
+- Kita bisa menggunakan RESTful API :
+  POST /_mget
+  POST /<index_name>/_mget
+- API ini bisa digunakan untuk mendapatkan dokumen dari beberapa index, sehingga cocok misal ketika butuh mengambil dokumen ke beberapa index sekaligus, sehingga lebih mudah karena bisa hanya melakukan sekali API Call saja

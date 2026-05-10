@@ -1,0 +1,78 @@
+### update mapping for customer
+PUT http://localhost:9200/customer/_mapping
+Content-Type: application/json
+
+{
+  "properties": {
+    "labels": {
+      "type": "flattened"
+    }
+  }
+}
+
+### show customer mapping
+GET http://localhost:9200/customer/_mapping
+
+### update document customer username1
+POST http://localhost:9200/customer/_update/username1
+Content-Type: application/json
+#didalam Lucene Document akan labels => ["vip", "10% discount", "always complaint"]
+
+{
+  "doc": {
+    "labels": {
+      "priority": "vip",
+      "discount": "10% discount",
+      "complaint": "always complaint"
+    }
+  }
+}
+
+### update document customer username2
+POST http://localhost:9200/customer/_update/username2
+Content-Type: application/json
+
+{
+  "doc": {
+    "labels": {
+      "priority": "regular",
+      "verified": "unverified",
+      "buy": "never buy"
+    }
+  }
+}
+
+### search customer
+POST http://localhost:9200/customer/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "term": {
+      "labels": "vip"
+    }
+  }
+}
+
+### serch customer
+POST http://localhost:9200/customer/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "labels.priority": "vip"
+          }
+        },
+        {
+          "term": {
+            "labels.priority": "regular"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,197 @@
+### search customers
+POST http://localhost:9200/customer/_search
+# INFO : kebetulan hobbies type datanya text maka valu pencariaannya menggunakan lowercase
+# INFO : di must itu seperti AND
+# INFO : hsail query musth nanti akan diurutkan berdasarkan score, jadi di must nanti ada nilai _score nya
+Content-Type: application/json
+
+# INFO : select * from customers where hobbies = "gaming" AND banks.name = "BCA"
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        },
+        {
+          "match": {
+            "banks.name": "BCA"
+          }
+        }
+      ]
+    }
+  }
+}
+
+### search customers
+POST http://localhost:9200/customer/_search
+# INFO : untuk di filter nanti hasil query akan diurutkan berdasarkan id nya bukan score
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        },
+        {
+          "match": {
+            "banks.name": "BCA"
+          }
+        }
+      ]
+    }
+  }
+}
+
+### search customers
+POST http://localhost:9200/customer/_search
+# INFO : jadi must_not untuk mencari data yang bukan hobbies gaming dan banks.name BCA
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "must_not": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        },
+        {
+          "match": {
+            "banks.name": "BCA"
+          }
+        }
+
+      ]
+    }
+  }
+}
+
+### search customers
+POST http://localhost:9200/customer/_search
+# INFO : di should itu seperti OR
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "term": {
+            "banks.name": "bca"
+          }
+        },
+        {
+          "match": {
+            "banks.name": "BNI"
+          }
+        }
+      ]
+    }
+  }
+}
+
+
+
+### MINIMUM_SHOULD_MATCH
+POST http://localhost:9200/customer/_search
+# INFO : jika kita menggunakan should lalu ada must dan filter maka minimum_should_match akan menjadi 0, karena hasilnya should akan menjadi tidak wajib memiliki banks.name BCA atau BNI yang penting ada hobbies Gaming
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "banks.name": "bca"
+          }
+        },
+        {
+          "match": {
+            "banks.name": "BNI"
+          }
+        }
+      ]
+    }
+  }
+}
+
+### search customers where hobbies = "GAMING" AND (banks.name = "BCA" OR banks.name = "BNI")
+POST http://localhost:9200/customer/_search
+# INFO : dengan minimum_should_match 1 maka hasil query harus wajib minimal ada satu banks.name entah itu BCA atau BNI
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "banks.name": "bca"
+          }
+        },
+        {
+          "term": {
+            "banks.name": "bni"
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}
+
+### search customers where hobbies = "GAMING" AND (banks.name = "BCA" AND banks.name = "BNI")
+POST http://localhost:9200/customer/_search
+# INFO : dengan minimum_should_match 2 maka hasil query harus wajib minimal ada dua banks.name entah itu BCA dan BNI
+Content-Type: application/json
+
+# INFO : jika seprti ini maka tidak ada benefitnya menggunakan should karena sama saja menggunakan must saja
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "term": {
+            "hobbies": "gaming"
+          }
+        }
+      ],
+      "should": [
+        {
+          "term": {
+            "banks.name": "bca"
+          }
+        },
+        {
+          "term": {
+            "banks.name": "bni"
+          }
+        }
+      ],
+      "minimum_should_match": 2
+    }
+  }
+}

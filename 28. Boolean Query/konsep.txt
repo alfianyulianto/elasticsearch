@@ -1,0 +1,10 @@
+** Boolean Query **
+- Bagaimana jika kita ingin mencari pada beberapa field?
+- Term dan Match digunakan untuk mencari ke satu field saja, jika kita ingin mencari ke beberapa field sekaligus, kita bisa kombinasikan menggunakan Boolean Query
+
+** Boolean Query Field **
+
+** Minimum Should Match **
+- Saat kita menggunakan Boolean Query, dan hanya menggunakan should, tanpa must dan filter, secara default minimal hanya 1 kondisi di dalam should yang harus sesuai dengan dokumen
+- Namun ketika kita menambahkan must atau filter, maka nilai minimum should match nya jadi 0, yang artinya should nya tidak wajib
+- Jika kita ingin mengubahnya, kita harus menambah nilai untuk minimum should match

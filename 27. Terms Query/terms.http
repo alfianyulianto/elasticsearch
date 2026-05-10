@@ -1,0 +1,32 @@
+### search terms
+POST http://localhost:9200/customer/_search
+# INFO : username ini type nya keyword
+Content-Type: application/json
+
+{
+  "query": {
+    "terms": {
+      "username": [
+        "username1",
+        "username2",
+        "username3"
+      ]
+    }
+  }
+}
+
+### Menggunakan terms untuk type data text
+POST http://localhost:9200/customer/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "terms": {
+      "banks.name": [
+        "bca",
+        "bni",
+        "bri"
+      ]
+    }
+  }
+}

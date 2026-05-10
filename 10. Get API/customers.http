@@ -1,0 +1,16 @@
+### get customers alfian
+GET http://localhost:9200/customers/_doc/alfian
+
+### get customers notfound
+GET http://localhost:9200/customers/_doc/salah
+
+
+### get source customers alfian
+GET http://localhost:9200/customers/_source/alfian
+
+
+### check customers alfian exists
+HEAD http://localhost:9200/customers/_doc/alfian
+
+### check customers notfound
+HEAD http://localhost:9200/customers/_doc/salah

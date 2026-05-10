@@ -1,0 +1,79 @@
+### create index
+PUT http://localhost:9200/parents_v2
+
+### update parents_v2 mapping
+PUT http://localhost:9200/parents_v2/_mapping
+Content-Type: application/json
+
+{
+  "properties": {
+    "first_name": {
+      "type": "text"
+    },
+    "last_name": {
+      "type": "text"
+    },
+    "children":{
+      "type": "nested",
+      "properties": {
+        "first_name": {
+          "type": "text"
+        },
+        "last_name": {
+          "type": "text"
+        }
+      }
+    }
+  }
+}
+
+### show parent_v2 mapping
+GET http://localhost:9200/parents_v2/_mapping
+
+### insert parent_v2 mapping
+POST http://localhost:9200/parents_v2/_doc/1
+Content-Type: application/json
+
+{
+  "first_name": "Alfian",
+  "last_name": "Yulianto",
+  "children": [
+    {
+      "first_name": "Joko",
+      "last_name": "Morro"
+    },
+    {
+      "first_name": "Indah",
+      "last_name": "Larasati"
+    }
+  ]
+}
+
+### search parents_v2
+# INFO : disini data tidak muncul karena kita menggunakan Nested Field sehingga kita mencara first_name Joko dan last_name Larasati tidak mucul datanya berbeda jika tanpa Nested Field
+POST http://localhost:9200/parents_v2/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "nested": {
+      "path": "children",
+      "query": {
+        "bool": {
+          "must": [
+            {
+              "match": {
+                "children.first_name": "Joko"
+              }
+            },
+            {
+              "match": {
+                "children.last_name": "Larasati"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

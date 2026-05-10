@@ -1,0 +1,7 @@
+** Delete by Query API **
+- Sebelumnya kita sudah bahas tentang Delete API menggunakan _id dokumen
+- Elasticsearch juga menyediakan API untuk menghapus dokumen menggunakan Query
+- API ini bisa berdampak ke banyak dokumen, artinya bisa menghapus banyak dokumen sekaligus
+- Kita bisa menggunakan API :
+  POST /<index_name>/_delete_by_query
+- Dan gunakan Query pada request body nya

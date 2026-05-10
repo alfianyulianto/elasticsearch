@@ -1,0 +1,20 @@
+** Search API **
+- Get API digunakan untuk mendapatkan satu dokumen, bagaimana jika kita ingin mencari dokumen, tidak menggunakan _id? Maka kita bisa menggunakan Search API
+- Search API sangat kompleks, sehingga akan dibahas dalam beberapa tahapan, di materi ini kita akan bahas yang sederhana dulu
+- Untuk menggunakan Search API, kita bisa menggunakan RESTful API :
+- POST /_search
+- POST /<nama_index>/_search
+
+** Pagination **
+- Search API mendukung pagination dengan cara menggunakan query parameter
+- from, untuk menentukan dari dokumen ke berapa, default nya adalah 0
+- size, untuk menentukan jumlah dokumen dalam response, defaultnya adalah 10
+
+** Sorting **
+- Search API juga bisa digunakan untuk mengurutkan hasil response, dengan menggunakan query parameter sort, dengan nilai :
+  <field>:<direction>
+- Dimana direction bisa asc atau desc
+- Jika kita butuh mengurutkan dengan lebih dari satu field, kita bisa menggunakan pemisah koma, misal :
+ field1:asc,field2:desc,field3:asc
+
+

@@ -1,0 +1,20 @@
+** Snapshot **
+- Snapshot adalah backup untuk Elasticsearch
+- Seluruh data akan di backup di snapshot
+- Kita bisa membuat snapshot untuk melakukan backup secara regular, jaga-jaga jika terjadi Hadware Failur, atau tidak sengaja menhapus Index
+
+** Snapshot Repository **
+- Sebelum kita membaut snapshot, kita harus tahu terlebih dajulu membuat Repository
+- Repository yaitu lokasi kita menyimpan snapshot
+- Elasticsearch mendukung banyak sekkali lokasi Repository, seperti AWS S3, GCP Storage, Azure Storage, dan lain-lain, namun pada materi ni kita akan bahasa yang paling mudah, yaitu menggunakan File Storage, sehingga bisa kita lakukan di komputer kita
+- Untuk membuat lokasi Repisitory, kita pelru mengubah konfigurasi elasticsearch.yml, setalah itu kita harus melakukan restart ElasticsearchS
+
+** Membuat Repository **
+- Untuk membuat repository, kita bis mengguankan API :
+  PUT _snapshot/<name_repository>
+
+** Membuat Snapshot **
+- Untuk membuat snapshot, kita bisa menggunakan API :
+  PUT/_snapshot/<name_repository>/<name_snapshot>
+- Kita bisa melakukan backup seluruh index, atau menyebutkan index mana saja yang ingin di buat backup di Request Body
+- https://www.elastic.co/guide/en/elasticsearch/reference/current/create-snapshot-api.html

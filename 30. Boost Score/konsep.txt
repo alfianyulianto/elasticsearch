@@ -1,0 +1,8 @@
+** Boost Score **
+- Secara default, bobot tiap Query dalam menentukan nilai score (boost) adalah sama, yaitu 1
+- Jika kita ingin meningkatkan bobot nilai score pada salah satu query, kita bisa naikkan nilainya
+- Jika kita ingin menurunkan bobot nilai score pada salah satu query, kita bisa turunkan nilainya
+- Jika kita ingin menghapus nilai score untuk salah satu query, kita bisa beri nilai boost menjadi 0
+
+** NOTE **
+- Contoh kasus nya jika kita mencari first_name dan last_name, misal kita ingin membuat first_name membuat bobotnya menjadi lebih tinggi agar hasil query lebih dulu menampilkan first_name yang cocok terlebih dahulu

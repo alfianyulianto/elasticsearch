@@ -1,0 +1,30 @@
+### multiget products
+# INFO : ini mengambil document products untuk id 1 dan 2
+POST http://localhost:9200/products/_mget
+Content-Type: application/json
+
+{
+  "ids": [
+    "1",
+    "2"
+  ]
+}
+
+
+### multiget orders and products
+# INFO : ini mengambil document di index orders dengan id 1 dan document di index consumers dengan id alfian
+POST http://localhost:9200/_mget
+Content-Type: application/json
+
+{
+  "docs": [
+    {
+      "_id": "1",
+      "_index": "orders"
+    },
+    {
+      "_id": "salah",
+      "_index": "customers"
+    }
+  ]
+}

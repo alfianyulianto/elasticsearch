@@ -1,0 +1,79 @@
+### create index
+PUT http://localhost:9200/parents
+
+### show parents mapping
+GET http://localhost:9200/parents/_mapping
+
+### get all index
+GET http://localhost:9200/_cat/indices?v
+
+### update parent mapping
+PUT http://localhost:9200/parents/_mapping
+Content-Type: application/json
+
+{
+  "properties": {
+    "first_name": {
+      "type": "text"
+    },
+    "last_name": {
+      "type": "text"
+    },
+    "children":{
+      "properties": {
+        "first_name": {
+          "type": "text"
+        },
+        "last_name": {
+          "type": "text"
+        }
+      }
+    }
+  }
+}
+
+### insert parents
+POST http://localhost:9200/parents/_doc/1
+Content-Type: application/json
+
+{
+  "first_name": "Alfian",
+  "last_name": "Yulianto",
+  "children": [
+    {
+      "first_name": "Joko",
+      "last_name": "Morro"
+    },
+    {
+      "first_name": "Indah",
+      "last_name": "Larasati"
+    }
+  ]
+}
+
+### search parents
+POST http://localhost:9200/parents/_search
+
+### search children
+# INFO : jadi permsalahannya ketika mencari anak dengan nama Joko Larasti maka akan muncul, padalah yang ada anak bernama Joko Morro dan Indah. Harusnya datanya tidak muncul karena kita mencari anak dengan first_name Joko AND last_name Larasti
+POST http://localhost:9200/parents/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "children.first_name": "Joko"
+          }
+        },
+        {
+          "match": {
+            "children.last_name": "Larasati"
+          }
+        }
+      ]
+    }
+  }
+}

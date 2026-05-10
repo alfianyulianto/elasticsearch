@@ -1,0 +1,10 @@
+** Source Field **
+- Seperti kita tahu, bahwa Elasticsearch menyimpan data dalam bentuk Apache Lucene Document Key-Value
+- Lantas bagaimana bisa Elasticsearch mengembalikan dalam bentuk response JSON utuh? Hal ini karena Elasticsearch menyimpan data dokumen JSON utuh dalam key _source di Lucene Document
+- Oleh karena itu jangan kaget jika ukuran data bisa dua kali lipat besarnya, karena memang selain semua atribut disimpan di Lucene Document, terdapat satu atribut _source yang berisi seluruh data JSON untuk nanti dikembalikan di response
+
+** Select Field **
+- Secara default, seluruh response di Elasticsearch akan mengembalikan seluruh JSON utuh dari atribut _source
+- Namun, Elasticsearch memiliki fitur untuk kita melakukan include atau exclude sehingga kita bisa memilih atribut mana yang perlu dikembalikan dalam response ketika kita menggunakan Get API dan Search API
+- Query parameter _source_includes, berisi field-field yang mau di include dalam response, dipisah menggunakan koma
+- Query parameter _source_excludes, berisi field-field yang mau di exclude dalam response, dipisah menggunakan koma

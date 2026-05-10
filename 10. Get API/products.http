@@ -1,0 +1,5 @@
+### get products indomie
+GET http://localhost:9200/products/_doc/1
+
+### get products mie sedap soto
+GET http://localhost:9200/products/_doc/2

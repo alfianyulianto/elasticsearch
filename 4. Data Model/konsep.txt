@@ -1,0 +1,39 @@
+** Kenapa Perlu Mengetahui Data Modeling **
+- Pindah dari relational database ke Elasticsearch bukanlah hal yang sesederhana hanya dengan memindahkan semua table ke index
+- Penggunaan Elasticsearch tidak akan mendatangkan manfaat besar jika kita tidak mengerti cara memodelkan data untuk kebutuhan aplikasi kita
+- Saat memodelkan data menggunakan relational database, biasanya kita mengacu ke database normalization
+- Saat memodelkan data menggunakan Elasticsearch, kita harus mengacu ke penggunaan aplikasi dalam melakukan pencarian data
+
+** Schema yang Flexsible **
+- Tidak seperti di relational database, di Elasticsearch kita bisa memasukkan data ke index secara langsung tanpa mendefinisikan schema index nya.
+- Schema untuk index di Elasticsearch sangat flexible, namun setelah schema terbentuk, kita tidak bisa mengubah atribut yang sudah jadi, hanya boleh menambah atribut
+- Artinya jika di awal kita membuat atribut A dengan tipe number, kita tidak bisa menambahkan data baru dengan nilai atribut A bernilai text / string
+- Jadi berbeda dengan database MongoDB, yang tidak ada ketentuan nilai atribut di setiap dokumen nya
+
+** Primary Key **
+- Saat membuat dokumen di Elasticsearch, kita wajib menambahkan primary key atau id
+- Tidak seperti relational database yang bebas membuat column untuk primary key, di MongoDB, primary key wajib menggunakan field _id
+- Selain itu primary key tidak bisa lebih dari 1 field, dan tipe _id adalah string, jadi kita bebas memasukan angka, tanggal, dan lain-lain, namun tetap akan disimpan dalam bentuk string
+
+** Data Model **
+- Saat kita membuat schema index di Elasticsearch, terdapat dua sudut pandang pembuatan schema
+- Embedded Document, dan
+- Reference Document
+
+** Embeded vs Referance **
+- Gunakan Embedded jika :
+  * Antar document saling ketergantungan
+  * Embedded document selalu dibutuhkan ketika mengambil data document utama
+- Gunakan Reference jika :
+  * Antar document bisa berdiri sendiri dan tidak terlalu ketergantungan satu sama lain
+  * Bisa melakukan manipulasi data langsung terhadap reference document
+  * Reference document tidak selalu dibutuhkan saat mengambil document
+
+
+
+** NOTE **
+- Embeded Document memungkinkan data relasi dibuat object di dalam JSON objectnya. Ini rekomendasi utama ketika membuat relasi
+- Referance Document mirip seperti relational database, jadi kita memisahkan data kebeberapa object
+
+- Contohnya misal document category dan document product, walaupun bisa saja digabungkan sebenarnya itu dua document yang terpisah, jadi ini cocok menggunakan referance document
+- Berbeda dengan user misal ada alamat, contact maka bisa dibuat dalan embeded document

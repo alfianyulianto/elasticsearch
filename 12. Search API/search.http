@@ -1,0 +1,25 @@
+### search products
+# INFO : kenapa untuk mencari products menggunakan method POST kenapa tidak GET, karena ketika mencari data kita akan menggunakan parameter dan parameter tersebut akan dikirim kedalam body
+POST http://localhost:9200/products/_search
+
+### search products
+# INFO : jika kita mencari products tanpa parameter maka bisa gunakan get
+GET http://localhost:9200/products/_search
+
+
+### paginations
+### search products page 1
+POST http://localhost:9200/products/_search?size=1&from=0
+
+### search products page 2
+POST http://localhost:9200/products/_search?size=1&from=1
+
+
+### sorting
+### search products sort by price
+POST http://localhost:9200/products/_search?sort=price:asc
+
+### search products sort by name
+# INFO : untuk tipe data String tidak dapat diurutkan
+# INFO : tapi kita ingin tipe data String juga dapat diurutkan, nah ini kita bisa menggunakan kata kunci Keyword nanti akan dibahas dimateri terpisah
+POST http://localhost:9200/products/_search?sort=name:asc

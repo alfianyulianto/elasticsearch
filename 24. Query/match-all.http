@@ -1,0 +1,30 @@
+### search match all
+# INFO : query match all itu sama seperti kita tidak mengirimkan data apapun ketika melakukan search
+POST http://localhost:9200/customer/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+### search using match_all with paging and sorting
+# INFO : seperti di query parameter untuk sort di body tidak bida digunakan untuk tipe data text
+POST http://localhost:9200/customer/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "match_all": {}
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "asc"
+      }
+    }
+  ]
+}

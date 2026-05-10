@@ -1,0 +1,33 @@
+### crate repository
+PUT http://localhost:9200/_snapshot/first_backup
+Content-Type: application/json
+
+{
+  "type": "fs",
+  "settings": {
+    "location": "first_backup"
+  }
+}
+
+
+### list repository
+GET http://localhost:9200/_snapshot
+
+### create snapshot
+PUT http://localhost:9200/_snapshot/first_backup/snapshotbackup1
+Content-Type: application/json
+
+{
+  "indices": [],
+  "metadata": {
+    "taken_by": "alfian",
+    "taken_because": "backup before updating"
+  }
+}
+
+
+### get snapshot
+GET http://localhost:9200/_snapshot/first_backup/snapshotbackup1
+
+### list snapshoot
+GET http://localhost:9200/_cat/snapshots?v

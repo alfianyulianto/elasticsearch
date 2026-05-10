@@ -1,0 +1,2 @@
+### get orders 1
+GET http://localhost:9200/orders/_doc/1

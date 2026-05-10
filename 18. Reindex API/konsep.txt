@@ -1,0 +1,8 @@
+** Reindex API **
+- Seperti yang dijelaskan di materi Alias, di Elasticsearch kita akan terbiasa membuat index baru ketika terjadi perubahan schema, sehingga membutuhkan Alias
+- Tapi pertanyaannya, bagaimana dengan data yang ada di Index lama?
+- Kita bisa insert secara manual, atau kita bisa lakukan proses reindex, yaitu memindahkan data dari index ke index lain, menggunakan Reindex API :
+  POST /_reindex
+
+** NOTE **
+- Jadi kita perlu migrasi dulu semua datanya baru kita pindahkan Alias nya

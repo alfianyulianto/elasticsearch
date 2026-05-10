@@ -1,0 +1,23 @@
+### insert customers alfian
+POST http://localhost:9200/customers/_create/alfian
+Content-Type: application/json
+
+{
+  "name": "Alfian Yulianto",
+  "register_at": "2026-04-07 13:19:00",
+  "age": 25
+}
+
+### get customers mapping
+GET http://localhost:9200/customers/_mapping
+
+
+### insert customers failed
+POST http://localhost:9200/customers/_create/budi
+Content-Type: application/json
+
+{
+  "name": "Budi Doremi",
+  "register_at": "Ini salah",
+  "age": 30
+}

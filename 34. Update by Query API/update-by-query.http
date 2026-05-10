@@ -1,0 +1,56 @@
+### get products mapping
+GET http://localhost:9200/products/_mapping
+
+### update products mapping
+PUT http://localhost:9200/products/_mapping
+Content-Type: application/json
+
+{
+  "properties": {
+    "name": {
+      "type": "text",
+      "fields": {
+        "raw": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}
+
+### search products
+POST http://localhost:9200/products/_search
+Content-Type: application/json
+# INFO : jikaa kita memubuat field di index dengan multi field maka index tidak otomatis membuat datanya ada di dalam multi field tersebut
+
+{
+  "query": {
+    "match": {
+      "name.raw": "Mie Sedap Soto"
+    }
+  }
+}
+
+### update all products documents
+POST http://localhost:9200/products/_update_by_query
+Content-Type: application/json
+# INFO : kita perlu mengupdate data document products agar data di multi field ada
+
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+### search products
+POST http://localhost:9200/products/_search
+Content-Type: application/json
+# INFO : setelah kita mengupdate by query maka kita bisa melakukan qurry berdasarkan mutli field nya
+
+{
+  "query": {
+    "match": {
+      "name.raw": "Indomie Ayam Bawang"
+    }
+  }
+}

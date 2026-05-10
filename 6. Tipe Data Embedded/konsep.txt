@@ -1,0 +1,13 @@
+** Tipe Data Embedded **
+- Saat kita membuat document di Elasticsearch, kita menggunakan format data JSON
+- Sedangkan, kita tahu bahwa di JSON, terdapat struktur embedded baik itu dalam bentuk Object, atau Array
+- Lantas pertanyaannya, bagaimana menentukan tipe data tersebut? Dan bagaimana Elasticsearch menangani atribut embedded
+
+** Apache Lucene Document **
+- Elasticsearch menyimpan data dalam bentuk Apache Lucene Document
+- Lucene Document memiliki struktur data seperti Map<String, List<T>>, yang artinya Elasticsearch harus mengubah struktur data JSON yang kita simpan dalam bentuk Lucene Document
+- Karena Lucene Document itu bentuknya adalah Map (struktur data key-value), jadi sebenarnya Lucene Document tidak mendukung tipe data embedded
+- Lantas bagaimana jika dokumen yang kita buat dalam bentuk embedded JSON?
+- Secara otomatis Elasticsearch akan mengkonversi ke Lucene Document
+- Mari kita lihat contohnya
+

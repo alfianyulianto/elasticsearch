@@ -1,0 +1,14 @@
+** Tipe Data Object dan Array **
+- Sebelumnya kita sudah bahas tipe data Object dan Array, seperti yang dijelaskan sebelumnya, bahwa tipe data tersebut tidak didukung oleh Lucene Document, oleh karena itu secara otomatis dibuta sebagai data flat oleh Elasticsearch
+- Namun, terdapat masalah yang terjadi ketika pada kasus tertentu
+
+** Mencari Tipe Data Object **
+- Sekarang misal kita ingin mencari parents yang memiliki anak dengan nama Joko Nugraha
+- Dari data sebelumnya, harusnya kita tidak menemukan data, karena parent Eko Khannedy, memiliki anak Budi Nugraha dan Joko Morro, tidak ada anak yang bernama Joko Nugraha
+- Namun karena data di Lucene Document sudah dibuat menjadi flat, secara otomatis anak dengan nama Joko Nugraha akan ditemukan di parent Eko Khannedy
+
+** Nested Field **
+- Nested adalah tipe data spesial untuk object yang digunakan untuk menyimpan tiap object di array pada dokumen yang independen
+- Nested field dan Query yang dilakukan ke nested field sebenarnya adalah operasi yang sangat mahal, oleh karena itu, gunakan dengan bijak ketika menggunakan tipe data nested ini
+- Selain itu, karena nested field dilakukan oleh Elasticsearch dengan cara membuat hidden Lucene Document, oleh karena itu untuk melakukan Query ke nested field, kita juga harus menggunakan Nested Query
+

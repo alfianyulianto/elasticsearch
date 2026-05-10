@@ -1,0 +1,14 @@
+** Pengenalan Elasticsearch **
+- Elasticsearch adalah database management system berbasis RESTful API untuk kebutuhan pencarian data (search engine)
+- Elasticsearch adalah salah satu database untuk pencarian yang paling populer dan banyak diugunakan di perusahaan-perusahaan besar
+- Elasticsearch adalah aplikasi free dan open source sehingga kita bisa gunakan secara bebas
+- Kita bisa berkontribusi ke project Elasticsearch di Github https://github.com/elastic/elasticsearch
+- Untuk download aplikasi Elasticsearch kita bisa download di web resmi perusahaan Elasticsearch https://www.elastic.co/elasticsearch
+
+** Apache Lucene **
+- Inti dari system Elasticsearch adalah sebuah library untuk Information Retrival bernama Apache Lucene
+- Apache Lucene adalah library untuk informasi retrival yang sangat populer, dan dibuat menggunakan bahasa pemrograman Java
+- Semua fitur Elasticsearch, sebenarnya menggunakan Apache Lucene untuk mengelolanya
+- https://lucene.apache.org/
+
+** Istilah Relational DB vs Elasticsearch **

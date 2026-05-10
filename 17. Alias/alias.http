@@ -1,0 +1,57 @@
+### create customers alias
+# INFO : penggunaan aliasn ini sangat bergunakan jika ada perubahan dari index, misal dari index customers dengan struktu data ABC diubah ke customers dengan struktur DEF
+POST http://localhost:9200/_aliases
+Content-Type: application/json
+
+{
+  "actions": [
+    {
+      "add": {
+        "index": "customers",
+        "alias": "customer"
+      }
+    }
+  ]
+}
+
+### get alias
+GET http://localhost:9200/_aliases
+
+### search customer alias for customers
+POST http://localhost:9200/customer/_search
+
+### create orders alias dan products
+POST http://localhost:9200/_aliases
+Content-Type: application/json
+
+{
+  "actions": [
+    {
+      "add": {
+        "index": "orders",
+        "alias": "order"
+      }
+    },
+    {
+      "add": {
+        "index": "products",
+        "alias": "product"
+      }
+    }
+  ]
+}
+
+### remove product alias
+POST http://localhost:9200/_aliases
+Content-Type: application/json
+
+{
+  "actions": [
+    {
+      "remove": {
+        "index": "products",
+        "alias": "product"
+      }
+    }
+  ]
+}

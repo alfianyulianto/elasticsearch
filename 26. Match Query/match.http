@@ -1,0 +1,50 @@
+# select * from customers where banks.name = "BCA" limit 10 offset 0 order by username desc
+POST http://localhost:9200/customer/_search
+# banks.name = "BCA"          => banks.name = ["BCA"]
+# banks.name = 'BCA Digital"  => banks.name = ["BCA", "Digital"]
+# INFO : makanya yang banks.name nya BCA maka BCA Digital juga keluar
+Content-Type: application/json
+
+{
+  "query": {
+    "match": {
+      "banks.name": "BCA"
+    }
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+### MATCH QUERY OPERATOR
+POST http://localhost:9200/customer/_search
+# INFO : nanti Standar Analyzier akan memecah menjadi ["BCA", "Digital"] dan akan digabungkan dengan operator AND
+Content-Type: application/json
+
+# INFO :
+{
+  "query": {
+    "match": {
+      "banks.name": {
+        "query": "BCA Digital",
+        "operator": "AND"
+      }
+    }
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "desc"
+      }
+    }
+  ]
+
+}

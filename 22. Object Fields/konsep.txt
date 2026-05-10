@@ -1,0 +1,8 @@
+** Object Fields **
+- Bagaimana jika kita butuh membuat atrbute dengan tipe data Object? Yang artinya kita butuh membuat nested atribute?
+- Pada kasus seperti ini, kita bisa menggunakan type properties, lalu membuat nestes attribute seprti Mapping biasanya
+- Misal, kita coba atribute addressss pada data customer yang sebelumnya kita buat
+
+** Data Customer dengan Address **
+- Silahkan memasukkan data customer yang berisikan data address secara bl=ulk yang terdapat di dalam file dibawah ini:
+- https://gist.github.com/khannedy/28c6dfb8eb81e0569a40ff4240becda8

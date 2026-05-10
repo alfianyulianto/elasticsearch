@@ -1,0 +1,6 @@
+** Update by Query API **
+- Saat kita misal menambah maping seperti Multi Field pada index yang sudah ada dokumennya, secara otomatis data di dalam Multi Fields tidak tersedia, kita harus melakukan reindex lagi
+- Namun untungnya, Elasticserach memiliki API untuk melakukan Update by Query API namun lebih ke mengupdate Lucene Document dengan mapping baru
+- Kita bisa menggunakan API :
+  POST /<index_name>/_update_by_query
+- Lalu gunanakan request body Query

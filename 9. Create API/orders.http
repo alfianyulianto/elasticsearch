@@ -1,0 +1,26 @@
+### insert orders 1
+POST http://localhost:9200/orders/_create/1
+Content-Type: application/json
+
+# INFO : order_date akan dikonversi menjadi date
+# INFO : total, product_id, price, quantity akan menjadi number
+{
+  "order_date": "2026-05-07 13:00:00",
+  "customer_id": "alfian",
+  "total": "8000",
+  "items": [
+    {
+      "product_id": "1",
+      "price": "2000",
+      "quantity": "2"
+    },
+    {
+      "product_id": "2",
+      "price": "2000",
+      "quantity": "2"
+    }
+  ]
+}
+
+### get orders mapping
+GET http://localhost:9200/orders/_mapping

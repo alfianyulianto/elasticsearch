@@ -1,0 +1,4 @@
+** Terms Query **
+- Elasticsearch memiliki query seperti IN di SQL, yaitu menggunakan Terms Query
+- Namun jangan lupa, Terms Query mirip seperti Term Query, jadi tidak akan menggunakan Text Analysis bawaan dari atribut nya
+- Jadi sama seperti Term Query, Terms Query juga cocok digunakan untuk atribut yang bukan tipe data Text

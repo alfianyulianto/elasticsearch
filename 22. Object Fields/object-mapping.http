@@ -1,0 +1,42 @@
+### update mapping customers_v2
+# INFO : kita bisa menambahkan nested object ke dalam mapping kita dengan cara menyebutkan attribute/fields
+# INFO : kita tahu bahwa address merupana object maka kita tambahkan properties nya (street,city, province, country, zip_code)
+PUT http://localhost:9200/customers_v2/_mapping
+Content-Type: application/json
+
+{
+  "properties": {
+    "address": {
+      "properties": {
+        "street": {
+          "type": "text"
+        },
+        "city": {
+          "type": "text"
+        },
+        "province": {
+          "type": "text"
+        },
+        "country": {
+          "type": "text"
+        },
+        "zip_code": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}
+
+
+### get customers_v2 mapping
+GET http://localhost:9200/customers_v2/_mapping
+
+### bulk insert customers
+POST http://localhost:9200/_bulk
+Content-Type: application/json
+
+< customer-with-address.json
+
+### search  cusotmer
+GET http://localhost:9200/customer/_search

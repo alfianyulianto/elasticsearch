@@ -1,0 +1,68 @@
+### TERM QUERY EXACT VALUE(nilai sama)
+# select * from customer where gender = "Female" limit 10 offset 0 order by username desc
+POST http://localhost:9200/customer/_search
+# INFO : karena gender type nya keyword maka nya cocok menggunakan term karena case sensitive
+Content-Type: application/json
+
+{
+  "query": {
+    "term": {
+      "gender": "Female"
+    }
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+
+### TERM QUERY PADA TEXT
+# select * from customers where banks.name = "BCA" limiy 10 offset 0 order by username desc
+POST http://localhost:9200/customer/_search
+# INFO : hasilnya tidak ditemukan, karena tipe data banks.name type nya text
+Content-Type: application/json
+
+{
+  "query": {
+    "term": {
+      "bank.name": "BCA"
+    }
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "desc"
+      }
+    }
+  ]
+}
+
+###
+POST http://localhost:9200/customer/_search
+# INFO : ini hasilnya ada karena di Lucene Document value akan disimpan dalam huruf kecil semua makanya jika menggunakan term kita pelru memsukan value nya huruf kecil
+Content-Type: application/json
+
+{
+  "query": {
+    "term": {
+      "banks.name": "bca"
+    }
+  },
+  "size": 10,
+  "from": 0,
+  "sort": [
+    {
+      "username": {
+        "order": "desc"
+      }
+    }
+  ]
+}

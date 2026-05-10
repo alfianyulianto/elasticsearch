@@ -1,0 +1,13 @@
+** Index API **
+- Di Elasticsearch versi baru, untuk membuat dokumen, kita bisa menggunakan Create API
+- Namun, dahulu, membuat dokumen di Elasticsearch biasanya menggunakan Index API
+- Index API merupakan API yang sifatnya create or replace, yang artinya data tidak ada, maka akan di create, namun jika data sudah ada, maka akan di replace (dihapus dan dibuat baru)
+- Pada Create API, jika dokumen sudah ada, maka akan terjadi error conflict, namun di Index API, hal itu tidak akan terjadi
+- Kita bisa menggunakan RESTful API :
+  POST/PUT /<index_name>/_doc/<id>
+
+** Pilih Create API atau Index API? **
+- Saat ini, kebanyakan programmer menggunakan Index API untuk menyimpan dokumen ke Elasticsearch
+- Hal ini karena Index API akan aman dari conflict ketika ternyata dokumen sudah tersedia di Elasticsearch
+- Namun jika memang kita tidak mau melakukan replace, maka kita harus menggunakan Create API, namun disarankan untuk menggunakan Get API untuk mengecek apakah dokumen sudah ada atau belum di Elasticsearch
+

@@ -1,0 +1,34 @@
+### update mapping costomers_v2
+PUT http://localhost:9200/customers_v2/_mapping
+Content-Type: application/json
+
+# INFO : jadi di Elasticsearch tidak ada bentuk array, karena data akan disipan dalam Lucene Document yang value nya berupa array maka kita tidak butuh membuat attribue/field menjadi array, kita tinggal memasukan tipe datanya saja
+{
+  "properties": {
+    "hobbies": {
+      "type": "text"
+    },
+    "banks": {
+      "properties": {
+        "name": {
+          "type": "text"
+        },
+        "account_number": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}
+
+### get customers_v2 mapping
+GET http://localhost:9200/customers_v2/_mapping
+
+### bulk insert customer
+POST http://localhost:9200/customer/_bulk
+Content-Type: application/json
+
+< customer-with-banks.json
+
+### search customer
+GET http://localhost:9200/customer/_search

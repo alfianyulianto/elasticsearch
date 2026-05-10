@@ -1,0 +1,11 @@
+** Query **
+- Sebelumnya kita sudah bahas tentang Search API untuk melakukan pencarian data di index
+- Sekarang kita bahas tantang Query yang bisa kita kirim menggunakan Search API
+
+** Match All **
+- Secara default, saat kita menggunakan Search API tanpa request Query, maka dia akan menggunakan Query Match All
+- Query Match All digunakan untuk mengambil seluruh data di index
+
+** Pagginga dan Sorting **
+- Pada materi Search API, kita melakukan paging dan mapping menggunakan Query Parameter
+- Sebenarnya untuk melakukan Pagging dan Sorting juga bisa kita gunakan Request Body, ini lebih mufah dibandingkan menggunakan Query Parameter, dan lebih mudah dibaca juga

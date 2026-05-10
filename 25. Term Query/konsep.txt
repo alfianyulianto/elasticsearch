@@ -1,0 +1,4 @@
+** Term Query **
+- Term Query jenis query untuk mencari exact value, misal username, product id, harga dan lain-lain
+- Term Query tidak bisa begitu cocok jika digunakan untuk mencari atribute dengan tipe data text, hal ini dikarenakan tipe data text memiliki text analysis yang bisa menyebabkan datanya jadi tidak sesuai dari yang awal, misal menjadikan lower case otomatis, menghapus simbol otomatis, dan lain-lain
+- Sehingga tidak cocok jika menggunakan Term Query untuk tipe data text, lebih cocok menggunakan Match All

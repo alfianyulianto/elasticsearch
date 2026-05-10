@@ -1,0 +1,20 @@
+** Bulk API **
+- Saat melakukan operasi yang sangat banyak ke Elasticsearch, ada baiknya kita menggunakan Bulk API untuk mempercepat proses, dibandingkan dilakukan satu per satu secara manual
+- Elasticsearch menyediakan Bulk API yang bisa digunakan menggabungkan banyak operasi sekaligus, create, index, update atau delete
+- Untuk menggunakan Bulk API, kita bisa menggunakan RESTful API :
+  POST /_bulk
+  POST /<index_name>/_bulk
+
+** Format Request Body untuk Bulk API **
+  action_and_meta_data\n
+  optional_source\n
+  action_and_meta_data\n
+  optional_source\n
+  ....
+  action_and_meta_data\n
+  optional_source\n
+
+** NOTE **
+- Ketika kita melakukan Create Document satu per satu maka Elasticsearch akan mengirimkan response nya satu per sat
+- Jika kita menggunakan Bulk API misal kirim data per 100 kali maka setiap 100 data yang masuk akan dikirim response nya
+

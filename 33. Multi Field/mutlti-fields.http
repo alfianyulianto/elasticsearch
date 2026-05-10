@@ -1,0 +1,69 @@
+### create index
+PUT http://localhost:9200/categories
+
+### update categories mapping
+# INFO : jadi ketika kita melakikan sorting menggunakan attribute/field dengan type string maka itu tidak bisa
+# INFO : kita bisa membuat multi field dengan type keyword agar kita bisa melalukan sorting
+PUT http://localhost:9200/categories/_mapping
+Content-Type: application/json
+
+# INFO : dengan multi field kita bisa mengggunakan name.raw untuk melakukan qury atau sekedar untuk melakukan sorting name nya
+{
+  "properties": {
+    "name": {
+      "type": "text",
+      "fields": {
+        "raw": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}
+
+### show categores mapping
+GET http://localhost:9200/categories/_mapping
+
+### insert categories
+POST http://localhost:9200/categories/_doc/1
+Content-Type: application/json
+
+{
+  "name": "Laptop Murah"
+}
+
+
+### search categories
+POST http://localhost:9200/categories/_search
+
+
+### search categories by name
+POST http://localhost:9200/categories/_search
+Content-Type: application/json
+
+{
+  "query": {
+    "match": {
+      "name": "Laptop"
+    }
+  }
+}
+
+### search categories by name.rows and sort by name.row asc
+POST http://localhost:9200/categories/_search
+Content-Type: application/json
+# INFO : untuk mencari di type keyword maka value pencarian harus sama dengan name di categories
+# INFO : untuk type keyword bisa diurutkan berbeda dengan type data text yang tidak bisa diurutkan
+
+{
+  "query": {
+    "match": {
+      "name.raw": "Laptop Murah"
+    }
+  },
+  "sort": {
+    "name.raw": {
+      "order": "asc"
+    }
+  }
+}

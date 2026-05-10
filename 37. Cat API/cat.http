@@ -1,0 +1,5 @@
+### cat api
+GET http://localhost:9200/_cat
+
+###
+GET http://localhost:9200/_cat/indices

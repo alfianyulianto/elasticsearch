@@ -1,0 +1,18 @@
+### Bulk documents
+# INFO : ingat elasticsearch akan baca kode program perbarsi makanya format json nya perlu di minify
+POST http://localhost:9200/_bulk
+Content-Type: application/json
+
+# INFO : nah di jetbrains tidak bisa menggunakan format multiline seperti ini, kalau di postman bisa seperti ini
+//{"create" : {"_index": "customers", "_id": "joko"} }
+//{"name" : "Joko Morro", "register_at" : "2026-05-07 10:00:00"}
+//{"index" : {"_index" : "customers","_id" : "budi"} }
+//{"name" : "Budi Doremi", "register_at" : "2026-05-07 10:00:00"}
+//{"update" : {"_index" : "products","_id" : ""1} }
+//{"doc" : {"price" : "3000"}}
+//{"create" : {"_index" : "customers","_id" : "spammer"} }
+//{"name" : "Spammer", "register_at" : "2026-05-07 10:00:00"}
+//{"delete" : {"_index" : "customers","_id" : "spammer"} }
+
+# INFO : untuk di jetbrains guakan seperti ini, ini sebuah fitur di jetbrains
+< bulk.json

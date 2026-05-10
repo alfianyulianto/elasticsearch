@@ -1,0 +1,7 @@
+** Cat API **
+- Compact and aligned text (CAT) APIs adalah API yang disediakan oleh Elasticsearch untuk melihat informasi yang terdapat di Elasticsearch
+- Misal informasi kesehatan, index, shard, node, dan lain-lain
+- API ini bukan digunaakn untuk apliksi (program yang kita buat), biasanya API ini digunakan untuk penggunaan yang melakukan pemeliharaan Elasticsearch
+- Ada banyak sekali API dalam Cat API, kita visa melhat semuannya di:
+  GET /_cat
+- https://www.elastic.co/guide/en/elasticsearch/reference/current/cat.html

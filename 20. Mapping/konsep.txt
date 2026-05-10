@@ -1,0 +1,12 @@
+** Mapping **
+- Pada materi sebelumnya kita sudah bahas tentang Dynamic Mapping, sekarang kita bahas tentang pembuatan Mapping secara manual
+- Pada kenyataannya, penggunaan Dynamic Mapping biasanya jarang kita lakukan, karena biasanya kita membuat index, kita ingin menentukan schema sesuai dengan yang kita inginkan
+- Oleh karena itu, kita harus mampu dan mengerti membuat Mapping secara manual
+
+** Properties **
+- Saat mengubah Mapping pada Index, kita bisa tambahkan properties yang berisi informasi atribute dan tipe data atribute tersebut
+- Dan begitu, secara otomatis ketika kita memasukan dokumen ke Index, secara otomatis akan menggunakan tipe data yang sudah kita tentukan
+
+** Data Customer **
+- Silahkan masukan data customer secara bulk yang ada di dalam file bawah ini
+- https://gist.github.com/khannedy/0b7c678a98b22f5ecd8e958b260c4a37
